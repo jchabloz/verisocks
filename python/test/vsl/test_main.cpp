@@ -129,8 +129,14 @@ int main(int argc, char** argv, char**) {
         &topp->main->int_param,
         VLVT_UINT32, 32u);
     // Named events
+    #if VERILATOR_VERSION_INTEGER >= 5054000
+    // Temporary (?) workaround for named events with Verilator >= 5.054
+    vslx.register_event("main.counter_end",
+        &topp->main->__Vnontrivs.counter_end);
+    #else
     vslx.register_event("main.counter_end",
         &topp->main->counter_end);
+    #endif
 
     // Run simulation
     int retval = vslx.run();

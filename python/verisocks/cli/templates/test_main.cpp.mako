@@ -249,10 +249,18 @@ int main(int argc, char** argv, char**) {
     % endif
     % if 'events' in variables:
     // Named events
+    #if VERILATOR_VERSION_INTEGER >= 5054000
+    // Temporary (?) workaround for named events with Verilator >= 5.054
+    % for var in variables['events']:
+    vslx.register_event("${get_var_name(var)}",
+        &topp->${"->".join(var['path'].split(".")[:-1]) + "->__Vnontrivs." + var['path'].split(".")[-1]});
+    % endfor
+    #else
     % for var in variables['events']:
     vslx.register_event("${get_var_name(var)}",
         &topp->${var['path'].replace(".", "->")});
     % endfor
+    #endif
     % endif
 
     % endif

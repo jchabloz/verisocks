@@ -19,7 +19,7 @@ def setup_test(port=5100, timeout=10):
         "-p", f"{port}",
         "-t", f"{timeout}"
     ]
-    pop = setup_sim_run(elab_cmd, sim_cmd, capture_output=True)
+    pop = setup_sim_run(elab_cmd, sim_cmd, capture_output=False)
     return pop
 
 
@@ -37,7 +37,7 @@ def send_spi(vs, tx_buffer):
     """
     logging.info("Sending SPI transaction")
     # Set the TX buffer simulation variable with the desired content
-    vs.set(path="spi_master_tb.i_spi_master.tx_buffer",
+    vs.set(path="tx_buffer",
            value=tx_buffer)
     tx_buffer_log = tx_buffer.copy()
     tx_buffer_log.reverse()
@@ -45,22 +45,22 @@ def send_spi(vs, tx_buffer):
 
     # Get the transaction counter simulation variable value
     answer = vs.get(sel="value",
-                    path="spi_master_tb.i_spi_master.transaction_counter")
+                    path="transaction_counter")
     counter = answer['value']
 
     # Trigger the SPI transaction by using the named event "start_transaction"
     # as a hook to execute the corresponding verilog task
-    vs.set(path="spi_master_tb.i_spi_master.start_transaction")
+    vs.set(path="start_transaction")
 
     # Let the simulator run until the named event "end_transaction" has been
     # triggered.
     vs.run(cb="until_change",
-           path="spi_master_tb.i_spi_master.end_transaction",
+           path="end_transaction",
            timeout=10.0)
 
     # Get the RX buffer simulation variable value
     answer = vs.get(sel="value",
-                    path="spi_master_tb.i_spi_master.rx_buffer")
+                    path="rx_buffer")
     rx_buffer = answer['value']
     rx_buffer_log = rx_buffer.copy()
     rx_buffer_log.reverse()
@@ -128,3 +128,4 @@ if __name__ == "__main__":
         for var in answer['value']:
             print(f"- {var}")
         test_spi_master_simple(vs_cli)
+        vs_cli.finish()
