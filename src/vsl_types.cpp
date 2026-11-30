@@ -304,9 +304,8 @@ int VslVar::add_value_to_msg(cJSON* p_msg, const char* key) {
             }
         default:
             vs_log_mod_error(__MOD__, "Non-scalar value");
-            return -1;
     }
-    return 0;
+    return -1;
 }
 
 int VslVar::add_array_to_msg(cJSON* p_msg, const char* key) {
@@ -341,9 +340,8 @@ int VslVar::add_array_to_msg(cJSON* p_msg, const char* key) {
             return 0;
         default:
             vs_log_mod_error(__MOD__, "Non-array value");
-            return -1;
     }
-    return 0;
+    return -1;
 }
 
 int VslVar::add_array_to_msg(cJSON* p_msg, const char* key,

@@ -185,7 +185,6 @@ module spi_master(cs_b, mosi, miso, sclk);
     **************************************************************************/
     `ifdef VERILATOR
     task trigger_transaction;
-        /*verilator public*/
         input [7:0] tx_val [6:0];
         integer i;
     begin

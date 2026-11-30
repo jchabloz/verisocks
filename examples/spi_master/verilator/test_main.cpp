@@ -111,21 +111,29 @@ int main(int argc, char** argv, char**) {
 
     // Register public variables
     // Scalar variables
-    vslx.register_scalar("spi_master_tb.i_spi_master.transaction_counter",
+    vslx.register_scalar("transaction_counter",
         &topp->spi_master_tb->i_spi_master->transaction_counter,
         VLVT_UINT32, 32u);
     // Array variables
-    vslx.register_array("spi_master_tb.i_spi_master.rx_buffer",
+    vslx.register_array("rx_buffer",
         topp->spi_master_tb->i_spi_master->rx_buffer.m_storage,
         VLVT_UINT8, 8u, 8u);
-    vslx.register_array("spi_master_tb.i_spi_master.tx_buffer",
+    vslx.register_array("tx_buffer",
         topp->spi_master_tb->i_spi_master->tx_buffer.m_storage,
         VLVT_UINT8, 8u, 7u);
     // Named events
-    vslx.register_event("spi_master_tb.i_spi_master.start_transaction",
+    #if VERILATOR_VERSION_INTEGER >= 5054000
+    // Temporary (?) workaround for named events with Verilator >= 5.054
+    vslx.register_event("start_transaction",
+        &topp->spi_master_tb->i_spi_master->__Vnontrivs.start_transaction);
+    vslx.register_event("end_transaction",
+        &topp->spi_master_tb->i_spi_master->__Vnontrivs.end_transaction);
+    #else
+    vslx.register_event("start_transaction",
         &topp->spi_master_tb->i_spi_master->start_transaction);
-    vslx.register_event("spi_master_tb.i_spi_master.end_transaction",
+    vslx.register_event("end_transaction",
         &topp->spi_master_tb->i_spi_master->end_transaction);
+    #endif
 
     // Run simulation
     int retval = vslx.run();

@@ -19,24 +19,26 @@ config:
 # Define model variables to be accessible with Verisocks commands
 variables:
   scalars: # Scalar variables
-  - path: spi_master_tb.i_spi_master.transaction_counter
+  - name: transaction_counter
+    path: spi_master_tb.i_spi_master.transaction_counter
     module: spi_master
-    type: uint32
     width: 32
   arrays: # Array variables
-  - path: spi_master_tb.i_spi_master.rx_buffer
+  - name: rx_buffer
+    path: spi_master_tb.i_spi_master.rx_buffer
     module: spi_master
-    type: uint8
     width: 8
     depth: 8
-  - path: spi_master_tb.i_spi_master.tx_buffer
+  - name: tx_buffer
+    path: spi_master_tb.i_spi_master.tx_buffer
     module: spi_master
-    type: uint8
     width: 8
     depth: 7
   events: # Named events
-  - path: spi_master_tb.i_spi_master.start_transaction
+  - name: start_transaction
+    path: spi_master_tb.i_spi_master.start_transaction
     module: spi_master
-  - path: spi_master_tb.i_spi_master.end_transaction
+  - name: end_transaction
+    path: spi_master_tb.i_spi_master.end_transaction
     module: spi_master
   # params: # Parameters

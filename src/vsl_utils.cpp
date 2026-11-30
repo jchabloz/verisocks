@@ -30,9 +30,7 @@ SOFTWARE.
 #include "vs_logging.h"
 #include "verilated.h"
 #include "verilated_syms.h"
-#include "cJSON.h"
 
-#include <cmath>
 #include <map>
 #include <string>
 #include <regex>
