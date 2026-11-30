@@ -22,6 +22,13 @@ Releases of documentation and code are using the same version numbers.
     3. ``PATCH`` version when you make backward compatible bug fixes
 
 
+1.8.1 - 2026-11-30
+******************
+
+* Patched the VSL wizard script to workaround the way Verilator handles named
+  events. The paths used to register them from the main C++ testbench code needs
+  to be slightly modified. This is likely a temporary workaround.
+
 1.8.0 - 2026-10-14
 ******************
 
